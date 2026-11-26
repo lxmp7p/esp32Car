@@ -1,8 +1,9 @@
 #include "WheelController.h"
 
-WheelController::WheelController(int pinForwardNumber, int pinBackNumber) {
+WheelController::WheelController(int pinForwardNumber, int pinBackNumber, int pinSensorsNumber) {
     pinForward = pinForwardNumber;
     pinBack = pinBackNumber;
+    pinSensor = pinSensorsNumber;
 }
 
 void WheelController::begin() {
@@ -10,6 +11,7 @@ void WheelController::begin() {
     pinMode(pinBack, OUTPUT);
     digitalWrite(pinForward, LOW);
     digitalWrite(pinBack, LOW);
+    pinMode(pinSensor, INPUT);
     Serial.print("Колесо готово к работе. Pin Forward: ");
     Serial.print(pinForward);
     Serial.print(".Pin Back: " + pinBack);

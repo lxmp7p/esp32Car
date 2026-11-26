@@ -8,7 +8,8 @@ private:
     int pinBack;
 
 public:
-    WheelController(int pinForward, int pinBack);
+    int pinSensor;
+    WheelController(int pinForward, int pinBack, int pinSensor);
     void begin();
     void startForward();
     void startBack();

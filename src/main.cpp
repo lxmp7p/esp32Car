@@ -12,10 +12,10 @@ ServoController verticalServo(18, 30, 0);
 
 WebServer server(80);
 
-WheelController wheelA(17, 16);
-WheelController wheelB(23, 22);
-WheelController wheelC(26, 25);
-WheelController wheelD(32, 33);
+WheelController wheelA(17, 16, 18);
+WheelController wheelB(23, 22, 18);
+WheelController wheelC(26, 25, 18);
+WheelController wheelD(32, 33, 18);
 
 const int WiFiButtonPin = 27;
 const unsigned long HoldTime = 3000;
@@ -24,6 +24,9 @@ bool wasPressed = false;
 bool wifiFuncCalled = false;
 bool wifiApDisabled = false;
 unsigned long pressedAt = 0;
+
+int previousState = HIGH;
+int value;
 
 void runWenicle(int pin) {
   delay(100);
@@ -175,6 +178,16 @@ void setup() {
 int messageInSend = false;
 int messageOutSend = false;
 void loop() {
+  int currentState = digitalRead(wheelA.pinSensor);
+  if (previousState == HIGH && currentState == LOW) {
+    value++;
+    Serial.print(value);
+  }
+
+  previousState = currentState;
+  delay(50);
+
+
   bool isPressed = digitalRead(WiFiButtonPin) == HIGH;
   
 
