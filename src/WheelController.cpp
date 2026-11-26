@@ -11,7 +11,10 @@ void WheelController::begin() {
     pinMode(pinBack, OUTPUT);
     digitalWrite(pinForward, LOW);
     digitalWrite(pinBack, LOW);
+
     pinMode(pinSensor, INPUT);
+    previousState = HIGH;
+
     Serial.print("Колесо готово к работе. Pin Forward: ");
     Serial.print(pinForward);
     Serial.print(".Pin Back: " + pinBack);
@@ -47,4 +50,16 @@ void WheelController::stop() {
     Serial.print(".Pin Back: " + pinBack);
     Serial.print(pinBack);
     Serial.print("\n");
+}
+
+int WheelController::getHallValue() {
+    return digitalRead(pinSensor);
+}
+
+int WheelController::getPreviousState() {
+    return previousState;
+}
+
+void WheelController::setPreviousState(int state) {
+    previousState = state;
 }

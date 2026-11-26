@@ -6,6 +6,7 @@ class WheelController {
 private:
     int pinForward;
     int pinBack;
+    int previousState;
 
 public:
     int pinSensor;
@@ -14,4 +15,7 @@ public:
     void startForward();
     void startBack();
     void stop();
+    int getHallValue();
+    int getPreviousState();
+    void setPreviousState(int state);
 };

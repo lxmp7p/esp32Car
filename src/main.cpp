@@ -25,7 +25,6 @@ bool wifiFuncCalled = false;
 bool wifiApDisabled = false;
 unsigned long pressedAt = 0;
 
-int previousState = HIGH;
 int value;
 
 void runWenicle(int pin) {
@@ -178,13 +177,14 @@ void setup() {
 int messageInSend = false;
 int messageOutSend = false;
 void loop() {
-  int currentState = digitalRead(wheelA.pinSensor);
+  int currentState = wheelA.getHallValue();
+  int previousState = wheelA.getPreviousState();
   if (previousState == HIGH && currentState == LOW) {
     value++;
     Serial.print(value);
   }
 
-  previousState = currentState;
+  wheelA.setPreviousState(currentState);
   delay(50);
 
 
