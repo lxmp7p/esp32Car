@@ -3,19 +3,19 @@
 #include <WiFiAP.h>
 #include <WebServer.h>
 #include "ServoController.h"
-#include "WheelController.h"
+#include "Wheel.h"
 #include "creds.h"
 #include "frontend.h"
 
-ServoController horizontalServo(19, 30, 90);
-ServoController verticalServo(18, 30, 0);
+ServoController horizontalServo(50, 30, 90);
+ServoController verticalServo(19, 30, 0);
 
 WebServer server(80);
 
-WheelController wheelA(17, 16, 18);
-WheelController wheelB(23, 22, 18);
-WheelController wheelC(26, 25, 18);
-WheelController wheelD(32, 33, 18);
+Wheel wheelA(17, 16, 18);
+Wheel wheelB(23, 22, 25);
+Wheel wheelC(26, 25, 26);
+Wheel wheelD(32, 33, 27);
 
 const int WiFiButtonPin = 27;
 const unsigned long HoldTime = 3000;
@@ -114,11 +114,14 @@ void createWifi() {
 
 void setup() {
   Serial.begin(115200);
-  delay(1000);
+  pinMode(18, INPUT);
 
   wheelA.begin();
+
   wheelB.begin();
+
   wheelC.begin();
+
   wheelD.begin();
 
   pinMode(WiFiButtonPin, INPUT);
@@ -185,6 +188,7 @@ void loop() {
   }
 
   wheelA.setPreviousState(currentState);
+
   delay(50);
 
 
