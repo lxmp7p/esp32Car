@@ -12,10 +12,10 @@ ServoController verticalServo(19, 30, 0);
 
 WebServer server(80);
 
-Wheel wheelA(17, 16, 18);
-Wheel wheelB(23, 22, 25);
-Wheel wheelC(26, 25, 26);
-Wheel wheelD(32, 33, 27);
+Wheel wheelA(17, 16, 18, 14);
+Wheel wheelB(23, 22, -1, 13);
+Wheel wheelC(26, 25, -1, 4);
+Wheel wheelD(32, 33, -1, 21);
 
 const int WiFiButtonPin = 27;
 const unsigned long HoldTime = 3000;
@@ -46,9 +46,23 @@ void runForward() {
   stop();
   wheelA.startForward();
   wheelC.startForward();
-  delay(100);
   wheelB.startForward();
   wheelD.startForward();
+
+  wheelA.setSpeed(100);
+  wheelB.setSpeed(100);
+  wheelC.setSpeed(100);
+  wheelD.setSpeed(100);
+
+  // Плавный разгон всех колёс одновременно
+  for (int speed = 100; speed <= 250; speed += 10) {
+      wheelA.setSpeed(speed);
+      wheelB.setSpeed(speed);
+      wheelC.setSpeed(speed);
+      wheelD.setSpeed(speed);
+
+      delay(50);
+  }
   server.send(200, "text/plain", "RUN FORWARD");
 }
 
@@ -56,9 +70,23 @@ void runBack() {
   stop();
   wheelA.startBack();
   wheelC.startBack();
-  delay(100);
   wheelB.startBack();
   wheelD.startBack();
+
+  wheelA.setSpeed(100);
+  wheelB.setSpeed(100);
+  wheelC.setSpeed(100);
+  wheelD.setSpeed(100);
+
+  // Плавный разгон всех колёс одновременно
+  for (int speed = 100; speed <= 250; speed += 10) {
+      wheelA.setSpeed(speed);
+      wheelB.setSpeed(speed);
+      wheelC.setSpeed(speed);
+      wheelD.setSpeed(speed);
+
+      delay(50);
+  }
   server.send(200, "text/plain", "RUN BACK");
 }
 
@@ -175,6 +203,8 @@ void setup() {
   });
 
   connectWifi();
+  analogWriteFrequency(500);
+
 }
 
 int messageInSend = false;

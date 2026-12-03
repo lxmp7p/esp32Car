@@ -1,9 +1,10 @@
 #include "Wheel.h"
 
-Wheel::Wheel(int pinForwardNumber, int pinBackNumber, int pinSensorsNumber) {
+Wheel::Wheel(int pinForwardNumber, int pinBackNumber, int pinSensorsNumber, int pinPwmNumber) {
     pinForward = pinForwardNumber;
     pinBack = pinBackNumber;
     pinSensor = pinSensorsNumber;
+    pinPwm = pinPwmNumber;
 }
 
 void Wheel::begin() {
@@ -12,6 +13,8 @@ void Wheel::begin() {
 
     digitalWrite(pinForward, LOW);
     digitalWrite(pinBack, LOW);
+
+    analogWrite(pinPwm, 255);
 
     pinMode(pinSensor, INPUT);
     previousState = digitalRead(pinSensor);
@@ -24,8 +27,11 @@ void Wheel::begin() {
 };
 
 void Wheel::startForward() {
+    analogWrite(pinPwm, 0);
     digitalWrite(pinBack, LOW);
     digitalWrite(pinForward, HIGH);
+    analogWrite(pinPwm, 255);
+
     Serial.print("Колесо крутится вперед. Pin Forward: ");
     Serial.print(pinForward);
     Serial.print(".Pin Back: " + pinBack);
@@ -34,8 +40,10 @@ void Wheel::startForward() {
 }
 
 void Wheel::startBack() {
+    analogWrite(pinPwm, 0);
     digitalWrite(pinForward, LOW);
     digitalWrite(pinBack, HIGH);
+    analogWrite(pinPwm, 254);
     Serial.print("Колесо крутится назад. Pin Forward: ");
     Serial.print(pinForward);
     Serial.print(".Pin Back: " + pinBack);
@@ -46,6 +54,7 @@ void Wheel::startBack() {
 void Wheel::stop() {
     digitalWrite(pinForward, LOW);
     digitalWrite(pinBack, LOW);
+    analogWrite(pinPwm, 0);
     Serial.print("Колесо остановилось. Pin Forward: ");
     Serial.print(pinForward);
     Serial.print(".Pin Back: " + pinBack);
@@ -63,4 +72,9 @@ int Wheel::getPreviousState() {
 
 void Wheel::setPreviousState(int state) {
     previousState = state;
+}
+
+void Wheel::setSpeed(int speed) {
+    speed = constrain(speed, 0, 255);
+    analogWrite(pinPwm, speed);
 }
