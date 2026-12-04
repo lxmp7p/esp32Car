@@ -19,6 +19,7 @@ Wheel wheelD(32, 33, -1, 21);
 
 const int WiFiButtonPin = 27;
 const unsigned long HoldTime = 3000;
+const int maxSpeed = 255;
 
 bool wasPressed = false;
 bool wifiFuncCalled = false;
@@ -49,20 +50,20 @@ void runForward() {
   wheelB.startForward();
   wheelD.startForward();
 
-  wheelA.setSpeed(100);
-  wheelB.setSpeed(100);
-  wheelC.setSpeed(100);
-  wheelD.setSpeed(100);
+  wheelA.setSpeed(maxSpeed);
+  wheelB.setSpeed(maxSpeed);
+  wheelC.setSpeed(maxSpeed);
+  wheelD.setSpeed(maxSpeed);
 
   // Плавный разгон всех колёс одновременно
-  for (int speed = 100; speed <= 250; speed += 10) {
-      wheelA.setSpeed(speed);
-      wheelB.setSpeed(speed);
-      wheelC.setSpeed(speed);
-      wheelD.setSpeed(speed);
+  // for (int speed = 100; speed <= 255; speed += 10) {
+  //     wheelA.setSpeed(speed);
+  //     wheelB.setSpeed(speed);
+  //     wheelC.setSpeed(speed);
+  //     wheelD.setSpeed(speed);
 
-      delay(50);
-  }
+  //     delay(50);
+  // }
   server.send(200, "text/plain", "RUN FORWARD");
 }
 
@@ -73,20 +74,20 @@ void runBack() {
   wheelB.startBack();
   wheelD.startBack();
 
-  wheelA.setSpeed(100);
-  wheelB.setSpeed(100);
-  wheelC.setSpeed(100);
-  wheelD.setSpeed(100);
+  wheelA.setSpeed(maxSpeed);
+  wheelB.setSpeed(maxSpeed);
+  wheelC.setSpeed(maxSpeed);
+  wheelD.setSpeed(maxSpeed);
 
   // Плавный разгон всех колёс одновременно
-  for (int speed = 100; speed <= 250; speed += 10) {
-      wheelA.setSpeed(speed);
-      wheelB.setSpeed(speed);
-      wheelC.setSpeed(speed);
-      wheelD.setSpeed(speed);
+  // for (int speed = 100; speed <= 250; speed += 10) {
+  //     wheelA.setSpeed(speed);
+  //     wheelB.setSpeed(speed);
+  //     wheelC.setSpeed(speed);
+  //     wheelD.setSpeed(speed);
 
-      delay(50);
-  }
+  //     delay(50);
+  // }
   server.send(200, "text/plain", "RUN BACK");
 }
 
@@ -203,7 +204,7 @@ void setup() {
   });
 
   connectWifi();
-  analogWriteFrequency(500);
+  analogWriteFrequency(2000);
 
 }
 

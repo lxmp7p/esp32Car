@@ -43,7 +43,7 @@ void Wheel::startBack() {
     analogWrite(pinPwm, 0);
     digitalWrite(pinForward, LOW);
     digitalWrite(pinBack, HIGH);
-    analogWrite(pinPwm, 254);
+    analogWrite(pinPwm, 255);
     Serial.print("Колесо крутится назад. Pin Forward: ");
     Serial.print(pinForward);
     Serial.print(".Pin Back: " + pinBack);
