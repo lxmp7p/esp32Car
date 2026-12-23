@@ -12,10 +12,10 @@ ServoController verticalServo(19, 30, 0);
 
 WebServer server(80);
 
-Wheel wheelA(17, 16, 18, 14);
-Wheel wheelB(23, 22, -1, 13);
-Wheel wheelC(26, 25, -1, 4);
-Wheel wheelD(32, 33, -1, 21);
+Wheel wheelA(17, 16, 15, 14); //Заднее правое
+Wheel wheelB(23, 22, 18, 13); //Заднее левое
+Wheel wheelC(26, 25, 34, 4); //Переднее левое
+Wheel wheelD(32, 33, 36, 21); //Переднее правое
 
 const int WiFiButtonPin = 27;
 const unsigned long HoldTime = 3000;
@@ -143,7 +143,6 @@ void createWifi() {
 
 void setup() {
   Serial.begin(115200);
-  pinMode(18, INPUT);
 
   wheelA.begin();
 
@@ -210,21 +209,68 @@ void setup() {
 
 int messageInSend = false;
 int messageOutSend = false;
+
+int wheelACount = 0;
+int wheelBCount = 0;
+int wheelCCount = 0;
+int wheelDCount = 0;
+
 void loop() {
-  int currentState = wheelA.getHallValue();
-  int previousState = wheelA.getPreviousState();
-  if (previousState == HIGH && currentState == LOW) {
-    value++;
-    Serial.print(value);
+
+  // Колесо A
+  int currentStateA = wheelA.getHallValue();
+  int previousStateA = wheelA.getPreviousState();
+
+  if (previousStateA == HIGH && currentStateA == LOW) {
+    wheelACount++;
+    Serial.print("Wheel A срабатывание №");
+    Serial.println(wheelACount);
   }
 
-  wheelA.setPreviousState(currentState);
-
-  delay(50);
+  wheelA.setPreviousState(currentStateA);
 
 
+  // Колесо B
+  int currentStateB = wheelB.getHallValue();
+  int previousStateB = wheelB.getPreviousState();
+
+  if (previousStateB == HIGH && currentStateB == LOW) {
+    wheelBCount++;
+    Serial.print("Wheel B срабатывание №");
+    Serial.println(wheelBCount);
+  }
+
+  wheelB.setPreviousState(currentStateB);
+
+
+  // Колесо C
+  int currentStateC = wheelC.getHallValue();
+  int previousStateC = wheelC.getPreviousState();
+
+  if (previousStateC == HIGH && currentStateC == LOW) {
+    wheelCCount++;
+    Serial.print("Wheel C срабатывание №");
+    Serial.println(wheelCCount);
+  }
+
+  wheelC.setPreviousState(currentStateC);
+
+
+  // Колесо D
+  int currentStateD = wheelD.getHallValue();
+  int previousStateD = wheelD.getPreviousState();
+
+  if (previousStateD == HIGH && currentStateD == LOW) {
+    wheelDCount++;
+    Serial.print("Wheel D срабатывание №");
+    Serial.println(wheelDCount);
+  }
+
+  wheelD.setPreviousState(currentStateD);
+
+
+  // Кнопка Wi-Fi
   bool isPressed = digitalRead(WiFiButtonPin) == HIGH;
-  
 
   if (isPressed && !wasPressed) {
     pressedAt = millis();
@@ -233,19 +279,19 @@ void loop() {
 
   if (!isPressed) {
     if (messageOutSend == false) {
-      Serial.print("кнопка отжата\n");
+      Serial.println("Кнопка отжата");
       messageInSend = false;
       messageOutSend = true;
-    }  
+    }
   } else {
     if (messageInSend == false) {
-        Serial.print("кнопка нажата\n");
-        messageInSend = true;
-        messageOutSend = false;
-    }  
+      Serial.println("Кнопка нажата");
+      messageInSend = true;
+      messageOutSend = false;
+    }
   }
 
-  if (isPressed && !wifiFuncCalled && millis()-pressedAt >= HoldTime) {
+  if (isPressed && !wifiFuncCalled && millis() - pressedAt >= HoldTime) {
     if (wifiApDisabled == true) {
       createWifi();
       wifiApDisabled = false;
@@ -257,5 +303,6 @@ void loop() {
   }
 
   wasPressed = isPressed;
+
   server.handleClient();
 }
